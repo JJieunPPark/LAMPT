@@ -1,0 +1,9 @@
+<svg viewBox="20 7 100 126" xmlns="http://www.w3.org/2000/svg">
+  <style>@media (prefers-color-scheme:dark){:root{color:white}}</style>
+  <g id="bulb" fill="none" stroke="currentColor" stroke-width="5"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 105C48 91 28 81 28 54A42 42 0 0 1 112 54C112 81 92 91 92 105Z"/>
+    <path d="M49 115H91 M53 125H87"/>
+    <path d="M59 40V82H84" stroke-width="8"/>
+  </g>
+</svg>

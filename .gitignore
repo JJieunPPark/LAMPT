@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.zip
+.env*
+*.local
+.DS_Store
+models/apollo_head.glb

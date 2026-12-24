@@ -1,0 +1,26 @@
+main[data-page=true]>.page{display:block;pointer-events:auto;letter-spacing:normal;font:16px/1.45 'Manrope Variable',sans-serif;text-align:left;overflow:hidden}
+.archive{--bar:calc(12vh + 42px);position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:var(--bar) var(--edge) 4vh;background:var(--base);color:var(--fg)}
+.archive:before{position:fixed;content:'';inset:0 0 auto;height:calc(var(--bar) - 1vh);background:var(--base);z-index:2;pointer-events:none}
+.archive :is(h1,h2,h3,p,dl,dd){margin:0}
+.archive a{color:inherit;text-underline-offset:4px}
+.archive button:disabled{cursor:default}
+.archive .arw{width:44px;height:46px;font:26px Georgia;flex:none}
+.archive .arw:hover{transform:scale(1.14)}
+.archive dl>div{padding:.55em 0;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.archive dt{font:11px/1.4 monospace;text-transform:uppercase;letter-spacing:.08em;opacity:.76}
+.archive dd{overflow-wrap:anywhere}
+.viewer{position:fixed;inset:0;margin:auto;max-width:none;max-height:none;width:100%;height:100dvh;border:none;background:#0b0c10;color:white;padding:6vh 6vw;overscroll-behavior:contain}
+.viewer::backdrop{background:#111}
+.dismiss{position:fixed;top:12px;right:22px;font:36px Arial;z-index:4}
+.plates{min-width:0}
+.plate-view{position:relative;display:flex;align-items:center;justify-content:center;background:#060912;height:clamp(240px,43vh,620px)}
+.plate-view .picture,.plate-view video{height:100%;width:100%;min-width:0;cursor:zoom-in}
+.picture img{width:100%;height:100%;object-fit:contain;display:block}
+.caption{padding:12px 0;font:13px/1.5 monospace}
+.viewer .plate-view{height:80vh}
+.viewer .picture{cursor:zoom-out}
+.archive .filters{display:flex;gap:10px 26px;flex-wrap:wrap}
+.archive .filters button{font-size:14px;opacity:.68;padding:6px 0}
+.archive .filters button:is([aria-pressed=true],:hover){opacity:1;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:740px){.archive{--bar:calc(6vh + 89px)}.archive .filters{gap:6px 16px}.archive .filters button{font-size:12px}.archive .arw{width:32px}.viewer{padding:56px 3vw}}
+.archive{scroll-padding-top:var(--bar)}
