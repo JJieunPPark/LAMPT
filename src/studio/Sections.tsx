@@ -1,7 +1,9 @@
+import {ConsoleAction} from '../ConsoleAction'
 import {asset} from '../asset'
 import {useLayoutEffect,useRef} from 'react'
 import {studio,technology,art,type Entry} from './content'
 import Posters from './Posters'
+import AmbientHoneycomb from './AmbientHoneycomb'
 import {brand} from '../themes'
 export function Links({items}:{items:Record<string,string>}){
  return <div className="social">{Object.entries(items).map(([name,url])=>url?
@@ -41,27 +43,25 @@ export function About(){
  </section>
 }
 export function Technologies({enter}:Entry){
- const command='> ./enter_technologies'
- return <section tabIndex={-1} className="panel terminal" id="Technologies">
+ const command=<>{'> ./enter_technologies'}<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" fill="none">
+  <path d="M3 12h17m-7-7 7 7-7 7"/>
+ </svg></>
+ return <section tabIndex={-1} className="panel terminal console-theme" id="Technologies">
+  <AmbientHoneycomb/>
   <div className="termBar">LAMPT / research <span>01 &nbsp; / &nbsp; 03</span></div>
   <h2>Technologies</h2>
   <div className="console">
-   <div><small>~ / boot sequence · simulation</small>
-    {['kernel / graphics','render / shaders','engine / runtime','tools / technical-art','research / operating-systems'].map((name,i)=>
-    <div className="log" key={name} style={{animationDelay:i*.24+'s'}}><span>[ 0x{(i*4096).toString(16).padStart(5,'0')} ]</span> {name}</div>)}
+   <div>
+    <code>$ cat about.txt</code>
+    <pre>{technology.about}</pre>
    </div>
-   <div><small># Development focus</small>
-    <p className="research-line">{technology.goal||'Systems, rendering and creative tools'}</p>
-    {technology.fields.map((name,i)=><div className="field" key={name}><span>0{i+1}</span>{name}</div>)}
-    <small># Projects</small>
-    {technology.projects.length?technology.projects.map(p=><a key={p.name} href={p.url}>{p.name}</a>):<p>Project notes forthcoming</p>}
+   <div>
+    <code>$ tree ./research</code>
+    <pre>{technology.research}</pre>
    </div>
   </div>
   <div className="command-row">
-   <button className="command" onClick={e=>enter('Technologies',e)}>
-    <span>{command}</span>
-    <span aria-hidden="true">{command}</span>
-   </button>
+   <ConsoleAction className="command" onClick={e=>enter('Technologies',e)}>{command}</ConsoleAction>
   </div>
  </section>
 }

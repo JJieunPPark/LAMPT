@@ -13,18 +13,30 @@ main:has(.page .records) .logo{color:var(--ink)}
 sup{font-size:11px;align-self:flex-start;margin:4px 0 0 3px}
 small,span{font:12px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:currentColor}
 small{display:flex;align-items:center}
-main[data-neutral="true"] :is(header small,footer small,nav span){color:var(--muted)}
+main[data-neutral="true"] :is(header small,footer small){color:var(--muted)}
 b{width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:11px;box-shadow:0 0 10px currentColor}
 em{font:19px Arial;margin-left:14px}
 .pause{width:42px;height:42px;border:1px solid color-mix(in srgb,currentColor 33%,transparent);border-radius:50%;display:grid;place-items:center;font-size:12px}
 .pause:hover{background:color-mix(in srgb,currentColor 13%,transparent)}
 strong{width:8px;height:12px;border-inline:2px solid}
 .art{transition:filter var(--hover) ease-out;position:absolute;width:min(55vw,86vh);right:-1%;top:50%;transform:translateY(-50%);mask-image:radial-gradient(ellipse,#000 69%,transparent 75%)}
-.home nav{position:absolute;top:50%;left:var(--edge);transform:translateY(-50%);display:grid;justify-items:start;gap:min(2.6vh,2vw)}
-.home nav button{display:flex;align-items:flex-start;font-size:min(7.45vw,12vh);font-weight:400;letter-spacing:-.067em;line-height:1.15;transition:opacity var(--menu) ease-out}.label{display:flex;align-items:flex-start;pointer-events:none;transition:transform var(--menu) ease-out}
+.division-index{
+ position:absolute;top:50%;left:var(--edge);transform:translateY(-50%);
+ width:43vw;container-type:inline-size;
+}
+.division-index button{
+ display:grid;grid-template-columns:8% 1fr 3% 6%;align-items:center;
+ width:100%;height:clamp(48px,18cqw,15vh);padding-right:1.5%;
+ border-bottom:1px solid #858585;border-radius:0;text-align:left;
+ font-size:min(10cqw,8vh);font-weight:500;letter-spacing:-.046em;line-height:1.15;
+}
+.division-index button>*{margin:0;pointer-events:none}
+.division-index .division-number{font:clamp(11px,2.4cqw,17px) monospace;letter-spacing:.02em}
+.division-index .division-name{font:inherit;letter-spacing:inherit;text-transform:none}
+.division-swatch{width:clamp(7px,1.8cqw,15px);aspect-ratio:1}
+.division-index svg{justify-self:end;width:clamp(14px,4.4cqw,34px);transition:transform 180ms ease-out}
+.division-index button.current svg{transform:translate(4px,-4px)}
 span{margin:.95em 2vw 0 0;color:currentColor}
-.selected button:not(.current){opacity:.43}
-.current .label{transform:translateX(1.5vw)}
 .waves,section,i{pointer-events:none}
 main>section{visibility:hidden;display:grid;place-content:center;text-align:center;font-size:8vw;letter-spacing:-.065em}
 .track{width:128px;height:2px;background:color-mix(in srgb,currentColor 25%,transparent);margin:32px auto;overflow:hidden;position:relative}
@@ -37,8 +49,7 @@ i{position:fixed;border:2px solid currentColor;border-radius:50%}
 @media(max-aspect-ratio:4/5){
 main{--edge:6vw}
 .art{width:min(90vw,48vh);right:0;top:32%}
-.home nav{top:68%;gap:1.5vh}
-.home nav button{font-size:min(12.4vw,8vh)}
+.division-index{top:68%;width:calc(100% - 2 * var(--edge))}
 span{margin-right:4vw}
 small,span{font-size:10px}
 .logo{font-size:21px}
@@ -48,7 +59,7 @@ header{top:4vh}footer{bottom:4vh}
 main>section{font-size:12vw}
 }
 @media(max-height:500px){header{top:3vh}footer{bottom:2vh}.pause{height:32px;width:32px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.current .label{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
 

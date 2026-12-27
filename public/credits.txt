@@ -14,3 +14,8 @@ The original models/apollo_head.glb is unchanged. Run node scripts/apollo.mjs to
 [Turntable](https://sketchfab.com/3d-models/turntable-9ad2eae3ce4742fba4f589f65921113b) by [Jésahel](https://sketchfab.com/jesahel-benoist) — [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 
 public/turntable.glb is the unmodified original. Runtime adaptation by LAMPT Studio: scaled and reoriented for display, roughness adjusted, original vinyl face, rim and label suppressed, platter and arm parts grouped around pivots for animation. Procedural vinyl, labels, lighting and shadows added separately.
+
+Cozette v.1.30.0 — CozetteVector.woff2 (unmodified)
+Copyright (c) 2020, Ines <ines@moonwit.ch>
+https://github.com/the-moonwitch/Cozette/releases/tag/v.1.30.0
+MIT License — fonts/Cozette-LICENSE.txt

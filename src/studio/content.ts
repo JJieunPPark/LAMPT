@@ -13,8 +13,19 @@ export const studio={
  links:{YouTube:youtubeChannel,Instagram:'','X / Twitter':''}
 }
 export const technology={
- goal:'', fields:['Computer Graphics','Rendering / Shader Development','Game Engine Development','Technical Art Tools','Operating System Research'],
- projects:[] as {name:string,url:string}[]
+ about:`LAMPT Technologies is dedicated to
+computer graphics, rendering systems,
+and creative development tools.
+
+Exploring the intersection of
+engineering and visual expression.`,
+ research:`research/
+├── computer-graphics/
+│   ├── rendering/
+│   └── shaders/
+├── game-engine/
+├── technical-art/
+└── operating-systems/`
 }
 export const art={
  designer:'M6B1',goal:'',fields:['Illustration','Character Design','Visual Development','Art Direction']

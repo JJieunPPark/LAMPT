@@ -10,6 +10,7 @@ import Sounds from './studio/Sounds'
 import {brand,themes,divisions,type Division} from './themes'
 import Logo from './Logo'
 import HeroLogo from './HeroLogo'
+import {TechBoot,playBoot} from './TechBoot'
 import {createRipple} from './ripple'
 
 document.documentElement.style.setProperty('--muted',brand.muted)
@@ -85,6 +86,24 @@ function App(){
   const [x,y]=e.detail?[e.clientX,e.clientY]:[rect.x+rect.width/2,rect.y+rect.height/2]
   point(x,y)
   feed.current!.scrollTo({top:feed.current!.scrollTop,behavior:'instant'})
+  if(d==='Technologies'){
+   const boot=document.querySelector<HTMLElement>('.tech-boot')!
+   try{
+    const [mod]=await Promise.all([themes.Technologies.load().catch(()=>null),playBoot(boot,x,y,reduced)])
+    if(!mod)throw Error("Technologies failed to load")
+    gsap.set('.feed',{autoAlpha:0})
+    hide(true)
+    show(()=>mod.default)
+    gsap.set('.page',{autoAlpha:1})
+    if(!reduced)await gsap.to(boot,{opacity:0,duration:.28,ease:'sine.inOut'})
+   }catch{
+    fail(true);set(null)
+   }finally{
+    boot.style.visibility='hidden'
+    guard.current=false;lock(false)
+   }
+   return
+  }
   gsap.set(canvas.current,{opacity:1})
   const covered=waves.current?.play(x,y,[themes[d].color,themes[d].alternate])
   await gsap.timeline().timeScale(reduced?5:motion.speed)
@@ -139,12 +158,19 @@ function App(){
   <div className="feed" ref={feed} inert={busy||!!Page}>
   <div className="home" id="Hero" tabIndex={-1}>
    <HeroLogo active={active} paused={paused||hidden||!onScreen}/>
-   <nav aria-label="Divisions" className={active?'selected':''}>
+   <nav aria-label="Divisions" className="division-index">
    {divisions.map((d,i)=><button key={d} className={active===d?'current':''}
     onPointerEnter={e=>{if(!guard.current&&e.pointerType==='mouse'){point(e.clientX,e.clientY);set(d)}}}
     onPointerLeave={()=>{if(!guard.current)set(null)}}
     onFocus={e=>{if(e.target.matches(':focus-visible'))set(d)}} onBlur={()=>{if(!guard.current)set(null)}}
-    onClick={()=>go(d)}><div className="label"><span>0{i+1}</span>{d}</div></button>)}
+    onClick={()=>go(d)}>
+     <span className="division-number">0{i+1}</span>
+     <span className="division-name">{d}</span>
+     <span className="division-swatch" aria-hidden="true" style={{backgroundColor:themes[d].alternate}}/>
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+      <path d="M4 20 20 4M5 4h15v15"/>
+     </svg>
+    </button>)}
    </nav>
    <footer><small>{error?'Loading failed. Select again.':'Select a division'} <em>↗</em></small>
    <button className="pause" aria-label={paused?'Play motion':'Pause motion'} onClick={()=>pause(!paused)}>{paused?'▶':<strong/>}</button></footer>
@@ -154,6 +180,7 @@ function App(){
   <Arts enter={enter}/>
   <Sounds enter={enter}/>
   </div>
+  <TechBoot/>
   <canvas ref={canvas} className="waves"/>
   <section className="loading" style={{color:active?themes[active].ink:brand.ink}} role="status">
    <div className="intro-brand">{busy&&'LAMPT'}</div>

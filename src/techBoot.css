@@ -1,0 +1,21 @@
+.tech-boot{
+ position:absolute;inset:0;z-index:4;visibility:hidden;
+ display:grid;place-items:center;pointer-events:none;
+}
+.tech-boot canvas{position:absolute;inset:0;width:100%;height:100%}
+.boot-mask,.boot-type{grid-area:1/1;position:relative}
+.boot-mask{
+ overflow:hidden;color:#bdbdbd;font:400 104px/1 var(--console-font);
+ font-size:round(down,clamp(52px,min(28vw,18vh),156px),13px)
+}
+.boot-type{
+ width:13ch;color:var(--cyan);white-space:nowrap;text-align:left;
+ font:400 39px/1 var(--console-font);letter-spacing:0;
+ font-size:round(down,clamp(39px,min(14vw,10vh),117px),13px)
+}
+.boot-type code{font:inherit}
+.boot-type::after{
+ content:'';display:inline-block;width:.65ch;height:1em;vertical-align:-.13em;
+ margin-left:.12ch;background:currentColor;animation:boot-cursor .68s steps(1) infinite;
+}
+@keyframes boot-cursor{50%{visibility:hidden}}
