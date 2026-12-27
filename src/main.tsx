@@ -9,7 +9,7 @@ import {About,Technologies,Arts} from './studio/Sections'
 import Sounds from './studio/Sounds'
 import {brand,themes,divisions,type Division} from './themes'
 import Logo from './Logo'
-import Sculpture from './Sculpture'
+import HeroLogo from './HeroLogo'
 import {createRipple} from './ripple'
 
 document.documentElement.style.setProperty('--muted',brand.muted)
@@ -138,7 +138,7 @@ function App(){
    <Clock/></header>
   <div className="feed" ref={feed} inert={busy||!!Page}>
   <div className="home" id="Hero" tabIndex={-1}>
-   <Sculpture active={active} paused={paused||hidden||!onScreen}/>
+   <HeroLogo active={active} paused={paused||hidden||!onScreen}/>
    <nav aria-label="Divisions" className={active?'selected':''}>
    {divisions.map((d,i)=><button key={d} className={active===d?'current':''}
     onPointerEnter={e=>{if(!guard.current&&e.pointerType==='mouse'){point(e.clientX,e.clientY);set(d)}}}

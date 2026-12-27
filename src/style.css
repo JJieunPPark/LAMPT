@@ -79,3 +79,7 @@ main>section{font-size:12vw}
  .top-nav{top:100%;width:100%}
 }
 @media(max-width:740px) and (min-height:501px) and (max-aspect-ratio:4/5){.top-nav{top:90%}.top-nav button{min-height:32px}}
+
+.home:has(.hero-model){background:#000;color:white}
+main[data-page=false]:not(.scrolled):has(.hero-model) header{color:white}
+.hero-model{position:absolute;pointer-events:none;width:100%;height:100%;inset:0}
