@@ -1,6 +1,7 @@
 import type {MouseEvent} from 'react'
 import type {Division} from '../themes'
 export type Entry={enter:(d:Division,e:MouseEvent<HTMLElement>)=>void}
+const youtubeChannel='https://www.youtube.com/@lampt_official'
 export const studio={
  // Interim editorial copy. Each item is one paragraph.
  paragraphs:[
@@ -9,7 +10,7 @@ export const studio={
   'The aim is to bring technology, visual art and music together, exploring how code can shape an image and how movement can suggest a rhythm.'
  ],
  video:'', youtubeId:'',
- links:{YouTube:'',Instagram:'','X / Twitter':''}
+ links:{YouTube:youtubeChannel,Instagram:'','X / Twitter':''}
 }
 export const technology={
  goal:'', fields:['Computer Graphics','Rendering / Shader Development','Game Engine Development','Technical Art Tools','Operating System Research'],
@@ -24,5 +25,5 @@ export const music={
  paragraphs:[] as string[],
  artist:'',bio:'',intro:'',goal:'',audio:'',
  fields:['Original Soundtrack','Music Production','Sound Design'],
- links:{YouTube:'',Spotify:''}
+ links:{YouTube:youtubeChannel,Spotify:''}
 }
