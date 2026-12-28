@@ -1,0 +1,27 @@
+@font-face{
+ font-family:MaruBuri;
+ src:url('@kfonts/maruburi/MaruBuri-Regular.woff2') format('woff2');
+ font-style:normal;font-weight:400;font-display:swap;
+}
+@font-face{
+ font-family:'Noto Serif JP';
+ src:url('@fontsource/noto-serif-jp/files/noto-serif-jp-japanese-500-normal.woff2') format('woff2');
+ font-style:normal;font-weight:500;font-display:swap;
+}
+:is(.manuscript,.records):lang(ko){
+ --sound-serif:MaruBuri,'AppleMyungjo',Batang,serif;
+ --sound-weight:400;
+}
+:is(.manuscript,.records):lang(ja){
+ --sound-serif:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;
+ --sound-weight:500;
+}
+/* Keep the Latin title, platform headings and Roman numerals in Georgia. */
+.manuscript:is(:lang(ko),:lang(ja)) :is(.folio div:last-child,.sound-copy p,.repertoire,.performer,.performer small,.player-proof>div:last-child,.chord span),
+.records:is(:lang(ko),:lang(ja)) :is(dl,dt,.model-credit,select,option){
+ font-family:Georgia,var(--sound-serif);
+ font-style:normal;
+ font-synthesis:none;
+ font-weight:var(--sound-weight);
+ letter-spacing:normal;
+}

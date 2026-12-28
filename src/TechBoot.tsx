@@ -1,8 +1,10 @@
+import {useTranslation} from 'react-i18next'
 import './techBoot.css'
 
 const title='Technologies'
 export function TechBoot(){
- return <div className="tech-boot" role="status" aria-label="Loading LAMPT Technologies">
+ const {t}=useTranslation()
+ return <div className="tech-boot" role="status" aria-label={t('loading')}>
   <canvas/>
   <div className="boot-mask">
    <div aria-hidden="true">LAMPT</div>

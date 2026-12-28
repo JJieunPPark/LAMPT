@@ -1,3 +1,4 @@
+import {useTranslation} from 'react-i18next'
 import {ConsoleAction} from '../ConsoleAction'
 import {asset} from '../asset'
 import {useLayoutEffect,useRef} from 'react'
@@ -11,6 +12,7 @@ export function Links({items}:{items:Record<string,string>}){
  <span key={name} aria-disabled="true">{name}</span>)}</div>
 }
 export function About(){
+ const {t}=useTranslation()
  const panel=useRef<HTMLElement>(null)
  useLayoutEffect(()=>{
   const element=panel.current!
@@ -31,29 +33,35 @@ export function About(){
    <h2>LAMPT</h2>
    <div className="spread">
     <div className="copy">
-     <div>{studio.paragraphs.map((text,i)=><p key={i}>{text}</p>)}</div>
+     <div>
+      <p className="about-slogan">{t('aboutSlogan')}</p>
+      <p>{t('aboutFoundation')}</p>
+      <p>{t('aboutDivisions')}</p>
+      <p>{t('aboutClosing')}</p>
+     </div>
      <Links items={studio.links}/>
     </div>
     {studio.youtubeId?
-     <iframe title="LAMPT Studio showreel" loading="lazy" allowFullScreen src={'https://www.youtube-nocookie.com/embed/'+studio.youtubeId}/>:
+     <iframe title={t('showreel')} loading="lazy" allowFullScreen src={'https://www.youtube-nocookie.com/embed/'+studio.youtubeId}/>:
      studio.video?<video src={asset(studio.video)} controls preload="none"/>:
-     <div className="reel"><div>///</div><small>Studio showreel · Coming soon</small></div>}
+     <div className="reel"><div>///</div><small>{t('reel')}</small></div>}
    </div>
   </div>
  </section>
 }
 export function Technologies({enter}:Entry){
+ const {t}=useTranslation()
  const command=<>{'> ./enter_technologies'}<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" fill="none">
   <path d="M3 12h17m-7-7 7 7-7 7"/>
  </svg></>
  return <section tabIndex={-1} className="panel terminal console-theme" id="Technologies">
   <AmbientHoneycomb/>
-  <div className="termBar">LAMPT / research <span>01 &nbsp; / &nbsp; 03</span></div>
+  <div className="termBar">LAMPT / {t('research')} <span>01 &nbsp; / &nbsp; 03</span></div>
   <h2>Technologies</h2>
   <div className="console">
    <div>
     <code>$ cat about.txt</code>
-    <pre>{technology.about}</pre>
+    <pre>{t('techIntro')}</pre>
    </div>
    <div>
     <code>$ tree ./research</code>
@@ -66,17 +74,18 @@ export function Technologies({enter}:Entry){
  </section>
 }
 export function Arts({enter}:Entry){
+ const {t}=useTranslation()
  return <section tabIndex={-1} id="Arts" className="panel prints">
   <Posters/>
   <div className="printCopy">
-   <div className="eyebrow">LAMPT / Visual Arts</div>
+   <div className="eyebrow">LAMPT / {t('visual')}</div>
    <h2>Arts</h2>
-   <p>Artist / Designer &nbsp; <strong>{art.designer}</strong></p>
-   <p className="art-goal">{art.goal||'Illustration & visual storytelling'}</p>
-   <div className="fields">{art.fields.map(x=><div key={x}>{x}</div>)}</div>
+   <p>{t('designer')} &nbsp; <strong>{art.designer}</strong></p>
+   <p className="art-goal">{t('artGoal')}</p>
+   <div className="fields">{art.fields.map(x=><div key={x}>{t(x)}</div>)}</div>
    <button className="strip" onClick={e=>enter('Arts',e)}>
     <div>{[brand.red,brand.yellow,brand.green,brand.magenta,brand.blue,brand.cyan].map(c=><span key={c} style={{background:c}}/>)}</div>
-    Enter Arts ↗
+    {t('enterArts')} ↗
    </button>
   </div>
  </section>

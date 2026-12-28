@@ -1,3 +1,4 @@
+import {useTranslation} from 'react-i18next'
 import {asset} from './asset'
 import {useEffect,useRef,useState,type PointerEvent} from 'react'
 import {Arrow,External,Fields,swipe} from './archive/Common'
@@ -8,6 +9,7 @@ import './archive/record.css'
 
 type Engine=Awaited<ReturnType<typeof prepareDeck>>
 export default function Sounds(){
+ const {t}=useTranslation()
  const canvas=useRef<HTMLCanvasElement>(null)
  const deck=useRef<ReturnType<Engine['mount']>|null>(null)
  const [phase,change]=useState<Phase>('Idle')
@@ -29,6 +31,7 @@ export default function Sounds(){
   return ()=>{if(element){element.pause();element.removeAttribute('src');element.load()}}
  },[record,track,selected,phase])
  const playing=phase==='Playing'
+ const local=(key:string,i:number)=>t(key,{n:String(i+1).padStart(2,'0'),defaultValue:key})
  const chosen=albums[selected??center],song=chosen.tracks[track]
  const source=song?.audio||chosen.audio
  useEffect(()=>{
@@ -57,12 +60,12 @@ export default function Sounds(){
  return <div className="archive records" data-phase={phase}>
   <div className="record-book">
    <div className="machine">
-    <canvas className="deck" ref={canvas} aria-label="Turntable by Jésahel"/>
+    <canvas className="deck" ref={canvas} aria-label={t('deck')}/>
     <div className="rack" ref={rack} onPointerMove={hoverSide} onPointerLeave={()=>orbit.current?.hover(0)} {...swipe(browse)}>
 
      {albums.map((album,i)=>{
       const d=i-center-Math.round((i-center)/albums.length)*albums.length
-      return <button key={album.id} data-album={i} className={'sleeve '+(d===0?'middle':'')} aria-label={(d?'Browse ':'Load ')+album.title}
+      return <button key={album.id} data-album={i} className={'sleeve '+(d===0?'middle':'')} aria-label={t(d?'browse':'load',{title:local(album.title,i)})}
        tabIndex={d?-1:0}
        onPointerDown={e=>{if(e.pointerType==="touch")finger.current={x:e.clientX,y:e.clientY}}}
        onPointerCancel={()=>{finger.current=null}}
@@ -87,7 +90,7 @@ export default function Sounds(){
       {playing&&<div className="floating" aria-hidden="true">{['♪','♫','♪','♩','♫'].map((note,i)=><span key={i} style={{left:(20+i*14)+'%',animationDelay:-i*1.17+'s',animationDuration:3+i*.46+'s',fontSize:16+i*2}}>{note}</span>)}</div>}
      </div>
      <div className="record-info">
-      <Fields items={{Artist:chosen.artist,Composer:chosen.composer,Year:chosen.year,...(chosen.genre?{Genre:chosen.genre}:{}),...(chosen.game?{Game:chosen.game}:{}),Contributors:chosen.contributors,Assets:chosen.assets,Licenses:chosen.licenses,Sources:chosen.sources}}/>
+      <Fields items={{Artist:chosen.artist,Composer:chosen.composer,Year:chosen.year,...(chosen.genre?{Genre:chosen.genre}:{}),...(chosen.game?{Game:chosen.game}:{}),Contributors:chosen.contributors,Assets:local(chosen.assets,selected??center),Licenses:chosen.licenses,Sources:chosen.sources}}/>
       <External url={chosen.spotify}>Spotify ↗</External>
       <External url={chosen.youtube}>YouTube ↗</External>
      </div>
@@ -96,11 +99,11 @@ export default function Sounds(){
    </div>
    <div className="now">
     <div className="controls">
-     {selected!==null&&chosen.tracks.length>1&&<select aria-label="Track" value={track} onChange={e=>setTrack(+e.target.value)}>{chosen.tracks.map((t,i)=><option value={i} key={i}>{t.title}</option>)}</select>}
+     {selected!==null&&chosen.tracks.length>1&&<select aria-label={t('track')} value={track} onChange={e=>setTrack(+e.target.value)}>{chosen.tracks.map((t,i)=><option value={i} key={i}>{local(t.title,i)}</option>)}</select>}
      {playing&&record===selected&&source&&<audio ref={audio} key={selected+"-"+track+"-"+source} controls preload="none" src={asset(source)}/>}
     </div>
-    <div className="model-credit"><External url="https://sketchfab.com/3d-models/turntable-9ad2eae3ce4742fba4f589f65921113b">Turntable</External> by <External url="https://sketchfab.com/jesahel-benoist">Jésahel</External> — <External url="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</External>
-     <div>Adapted for animated playback · <a href={asset('credits.txt')} target="_blank" rel="noopener noreferrer">Details</a></div>
+    <div className="model-credit"><External url="https://sketchfab.com/3d-models/turntable-9ad2eae3ce4742fba4f589f65921113b">{t('turntable')}</External> {t('by')} <External url="https://sketchfab.com/jesahel-benoist">Jésahel</External> — <External url="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</External>
+     <div>{t('playback')} · <a href={asset('credits.txt')} target="_blank" rel="noopener noreferrer">{t('details')}</a></div>
     </div>
    </div>
   </div>

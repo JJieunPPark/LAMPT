@@ -14,8 +14,8 @@ export type Album={
  audio?:string,tracks:{title:string,audio:string}[],spotify:string,youtube:string,demo?:boolean
 }
 export const albums:Album[]=Array.from({length:7},(_,i)=>({
- id:'demo-'+i,title:'Test pressing 0'+(i+1),cover:sleeve(i),label:sleeve(i),demo:true,
- artist:'',composer:'',year:'',contributors:'',assets:'Test sleeve 0'+(i+1),licenses:'',sources:'',
+ id:'demo-'+i,title:'album',cover:sleeve(i),label:sleeve(i),demo:true,
+ artist:'',composer:'',year:'',contributors:'',assets:'sleeve',licenses:'',sources:'',
  description:'',intent:'',concept:'',software:'',instruments:'',plugins:'',
- tracks:[{title:'Sample 0'+(i+1),audio:''}],spotify:'',youtube:''
+ tracks:[{title:'sampleTrack',audio:''}],spotify:'',youtube:''
 }))

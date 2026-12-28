@@ -1,4 +1,5 @@
 import {defineConfig} from 'vite'
+import en from './src/locales/en.json' with {type:'json'}
 
 export default defineConfig(({command,isPreview})=>{
   const url=(command==='build'||isPreview) && process.env.PAGES_URL
@@ -6,6 +7,11 @@ export default defineConfig(({command,isPreview})=>{
   const base=(url?.pathname ?? '/').replace(/\/*$/, '/')
   return {
     base,
+    define:{
+      'import.meta.env.VITE_META_TITLE':JSON.stringify(en.title),
+      'import.meta.env.VITE_META_DESCRIPTION':JSON.stringify(en.description),
+      'import.meta.env.VITE_META_OG':JSON.stringify(en.og)
+    },
     build:{outDir:'dist'},
     plugins:[{
       name:'lampt-pages',

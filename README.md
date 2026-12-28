@@ -42,3 +42,11 @@ npm run preview
 ```
 
 터미널에 표시된 /REPO/ 주소를 엽니다. 로고와 파비콘, 부서별 파티클, 세 부서 진입, 턴테이블 장착 및 새로고침을 확인합니다. 종료 후 같은 터미널에서 Remove-Item Env:PAGES_URL로 테스트 설정을 해제합니다.
+
+## 다국어 문구 관리
+
+- `src/locales/en.json`, `ko.json`, `ja.json`에서 같은 키의 값을 수정합니다. 영어가 기본값이며 `{{category}}`, `{{n}}` 등의 변수 이름은 세 파일 모두 동일하게 유지합니다.
+- 프로젝트 이름, 분류, 설명, 미디어 캡션은 `src/archive/`의 해당 데이터에 번역 키를 지정합니다. 선택 상태를 유지하려면 프로젝트 ID와 분류 키는 언어별로 바꾸지 않습니다.
+- 첫 방문에는 브라우저 언어를 사용합니다. 직접 선택하면 `localStorage`의 `lampt.language`에 저장합니다. 브라우저 감지를 다시 테스트할 때는 이 키를 삭제하고 새로고침합니다.
+- 초기 HTML의 제목과 설명은 영어 JSON에서 생성됩니다. 브라우저에서는 선택 언어에 맞춰 lang, title, description과 Open Graph 메타데이터가 갱신됩니다.
+- Technologies 영문에는 Cozette를, 한글·가나·한자에는 Galmuri11을 사용합니다. 폰트 라이선스는 `public/fonts/`에 있습니다.

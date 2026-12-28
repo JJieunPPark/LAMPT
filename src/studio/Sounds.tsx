@@ -1,7 +1,9 @@
+import {useTranslation} from 'react-i18next'
 import {asset} from '../asset'
 import {music,type Entry} from './content'
 
 import './manuscript.css'
+import './soundType.css'
 
 // Decorative pen studies. No playback or score data.
 const treble='M4 26 C-28 16 -10 -21 12 -12 C41 -1 25 42 -6 36 C-41 30 -42 -7 -13 -32 C19 -60 19 -79 10 -90 C-14 -73 3 -10 13 39 Q18 73 -7 66 C-20 62 -16 47 -7 50'
@@ -81,19 +83,20 @@ function embedURL(service:Service,value:string){
 }
 
 function Player({service}:{service:Service}){
+ const {t}=useTranslation()
  const src=embedURL(service,music.embeds[service])
  const link=music.links[service]||(src?music.embeds[service]:'')
  const audio=service==='Spotify'
  return <div className={audio?'audio-plate':'film-plate'}>
   <div className="plate-heading">{link?<a href={link} target="_blank" rel="noopener noreferrer">{service} ↗</a>:service}</div>
-  {src?<iframe title={service+' player'} src={src} loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowFullScreen/>:
+  {src?<iframe title={t('player',{service})} src={src} loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowFullScreen/>:
    <div className="player-proof">
     {audio?<svg viewBox="0 0 64 64" aria-hidden="true">
      <circle cx="32" cy="32" r="31" fill="currentColor"/>
      {[14,18,22,26].map(r=><circle key={r} cx="32" cy="32" r={r} fill="none" stroke="white" opacity=".32" strokeWidth=".6"/>)}
      <circle cx="32" cy="32" r="10" fill="white"/><circle cx="32" cy="32" r="2"/>
     </svg>:<div className="film-mark" aria-hidden="true">///</div>}
-    <div>{audio?'Audio':'Video'} forthcoming</div>
+    <div>{t(audio?'audioSoon':'videoSoon')}</div>
    </div>}
  </div>
 }
@@ -107,17 +110,19 @@ function RuledPaper(){
 }
 
 export default function Sounds({enter}:Entry){
+ const {t}=useTranslation()
+ const local=(value:string)=>t(value,{defaultValue:value})
  return <section tabIndex={-1} className="panel manuscript" id="Sounds">
-  <div className="folio"><div>LAMPT Studio</div><div aria-hidden="true">✧</div><div>Division III</div></div>
+  <div className="folio"><div>LAMPT Studio</div><div aria-hidden="true">✧</div><div>{t('divisionIII')}</div></div>
   <div className="sound-spread">
    <div className="sound-copy">
     <RuledPaper/>
     <h2>Sounds</h2>
-    {music.intro&&<p>{music.intro}</p>}
-    <p className="subtitle">{music.goal||'Soundtracks, production & design'}</p>
-    {music.paragraphs.map((text,i)=><p key={i}>{text}</p>)}
-    <div className="repertoire">{music.fields.map((f,i)=><div key={f}><span>{'I'.repeat(i+1)}.</span>{f}</div>)}</div>
-    <div className="performer"><small>Artist introduction</small>{music.artist||'Coming soon'}{music.bio&&<p>{music.bio}</p>}
+    {music.intro&&<p>{local(music.intro)}</p>}
+    <p className="subtitle">{music.goal?local(music.goal):t('soundGoal')}</p>
+    {music.paragraphs.map((text,i)=><p key={i}>{local(text)}</p>)}
+    <div className="repertoire">{music.fields.map((f,i)=><div key={f}><span>{'I'.repeat(i+1)}.</span>{t(f)}</div>)}</div>
+    <div className="performer"><small>{t('artistIntro')}</small>{music.artist||t('soon')}{music.bio&&<p>{local(music.bio)}</p>}
      {music.audio&&<audio controls src={asset(music.audio)} preload="none"/>}
     </div>
    </div>
@@ -125,8 +130,8 @@ export default function Sounds({enter}:Entry){
   </div>
   <div className="manuscript-art">
    <Staff/>
-   <button className="chord" aria-label="Enter Sounds" onClick={e=>enter('Sounds',e)}>
-    <Monogram/><span>Enter Sounds ↗</span>
+   <button className="chord" aria-label={t('enterSounds')} onClick={e=>enter('Sounds',e)}>
+    <Monogram/><span>{t('enterSounds')} ↗</span>
    </button>
   </div>
  </section>

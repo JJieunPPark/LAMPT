@@ -38,6 +38,9 @@ main[aria-busy=true] header{visibility:hidden}
 .reel small{position:absolute;bottom:7%;left:5%;font-size:11px}
 .editorial .copy{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(20px,4vh,48px)}
 .editorial .copy p{max-width:58ch;font-size:clamp(16px,min(1.39vw,2.36dvh),26px);line-height:1.48;letter-spacing:-.022em;overflow-wrap:anywhere}
+.editorial .copy .about-slogan{
+ font-size:clamp(21px,min(1.85vw,3.15dvh),35px);font-weight:700;line-height:1.32;text-wrap:balance
+}
 .editorial .copy p+p{margin-top:.86em}
 .editorial .social{border:0;padding:0}
 @media(max-width:740px),(max-aspect-ratio:4/5){

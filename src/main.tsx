@@ -1,3 +1,6 @@
+import {useTranslation} from 'react-i18next'
+import './i18n'
+import {LanguagePicker} from './LanguagePicker'
 import {motion,seconds} from './motion'
 import {useEffect,useState,useRef,type ComponentType,type MouseEvent} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -7,6 +10,7 @@ import './style.css'
 import './studio/studio.css'
 import {About,Technologies,Arts} from './studio/Sections'
 import Sounds from './studio/Sounds'
+import StudioFooter from './studio/StudioFooter'
 import {brand,themes,divisions,type Division} from './themes'
 import Logo from './Logo'
 import HeroLogo from './HeroLogo'
@@ -21,11 +25,13 @@ document.documentElement.style.setProperty('--hover',motion.hoverMs+'ms')
 document.documentElement.style.setProperty('--menu',motion.menuMs+'ms')
 for(const [key,value] of Object.entries(brand))document.documentElement.style.setProperty('--'+key,value)
 function Clock(){
+ const {t}=useTranslation()
  const [now,set]=useState(new Date())
  useEffect(()=>{const timer=setInterval(()=>set(new Date()),1000);return ()=>clearInterval(timer)},[])
- return <small><b/>Seoul, KR &nbsp; {now.toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul'})}</small>
+ return <small><b/>{t('seoul')} &nbsp; {now.toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul'})}</small>
 }
 function App(){
+ const {t}=useTranslation()
  const [active,set]=useState<Division|null>(null)
  const [Page,show]=useState<ComponentType|null>(null)
  const [busy,lock]=useState(false), guard=useRef(false)
@@ -50,7 +56,7 @@ function App(){
  const previous=useRef<HTMLElement|null>(null)
  useEffect(()=>{
   const root=feed.current!
-  const panels=Array.from(root.children)
+  const panels=Array.from(root.children).filter(panel=>panel.id)
   const observer=new IntersectionObserver(entries=>{
    for(const entry of entries){
     entry.target.classList.toggle('in-view',entry.isIntersecting)
@@ -148,17 +154,17 @@ function App(){
     }}/>)}
    </div>
   </div>
-  <header><button className="logo" onClick={()=>Page?home():go('Hero')} disabled={busy} aria-label="LAMPT home"><Logo/></button>
-   <nav className="top-nav" aria-label="Main">
-    <button disabled={busy} aria-current={!Page&&current==='About'?'location':undefined} onClick={()=>go('About')}>About</button>
+  <header><button className="logo" onClick={()=>Page?home():go('Hero')} disabled={busy} aria-label={t('home')}><Logo/></button>
+   <nav className="top-nav" aria-label={t('main')}>
+    <button disabled={busy} aria-current={!Page&&current==='About'?'location':undefined} onClick={()=>go('About')}>{t('about')}</button>
     {divisions.map(d=><button key={d} disabled={busy} aria-current={(Page?active:current)===d?'location':undefined}
      onClick={()=>go(d)}>{d==='Technologies'?'Tech':d}</button>)}
    </nav>
-   <Clock/></header>
+   <div className="header-tools"><Clock/><LanguagePicker/></div></header>
   <div className="feed" ref={feed} inert={busy||!!Page}>
   <div className="home" id="Hero" tabIndex={-1}>
    <HeroLogo active={active} paused={paused||hidden||!onScreen}/>
-   <nav aria-label="Divisions" className="division-index">
+   <nav aria-label={t('divisions')} className="division-index">
    {divisions.map((d,i)=><button key={d} className={active===d?'current':''}
     onPointerEnter={e=>{if(!guard.current&&e.pointerType==='mouse'){point(e.clientX,e.clientY);set(d)}}}
     onPointerLeave={()=>{if(!guard.current)set(null)}}
@@ -172,13 +178,14 @@ function App(){
      </svg>
     </button>)}
    </nav>
-   <footer><small>{error?'Loading failed. Select again.':'Select a division'} <em>↗</em></small>
-   <button className="pause" aria-label={paused?'Play motion':'Pause motion'} onClick={()=>pause(!paused)}>{paused?'▶':<strong/>}</button></footer>
+   <footer><small>{t(error?'retry':'choose')} <em>↗</em></small>
+   <button className="pause" aria-label={t(paused?'play':'pause')} onClick={()=>pause(!paused)}>{paused?'▶':<strong/>}</button></footer>
   </div>
   <About/>
   <Technologies enter={enter}/>
   <Arts enter={enter}/>
   <Sounds enter={enter}/>
+  <StudioFooter/>
   </div>
   <TechBoot/>
   <canvas ref={canvas} className="waves"/>

@@ -19,3 +19,15 @@ Cozette v.1.30.0 — CozetteVector.woff2 (unmodified)
 Copyright (c) 2020, Ines <ines@moonwit.ch>
 https://github.com/the-moonwitch/Cozette/releases/tag/v.1.30.0
 MIT License — fonts/Cozette-LICENSE.txt
+
+Galmuri11 by Lee Minseo (quiple) — SIL Open Font License 1.1
+https://github.com/quiple/galmuri
+License: fonts/Galmuri-OFL.md
+
+MaruBuri Regular — NAVER Corp. and NAVER Cultural Foundation Corp.
+https://hangeul.naver.com/fonts/search?f=maru
+SIL Open Font License 1.1 — fonts/MaruBuri-OFL.txt
+
+Noto Serif JP Medium — Adobe and Google
+https://github.com/google/fonts/tree/main/ofl/notoserifjp
+SIL Open Font License 1.1 — fonts/NotoSerifJP-OFL.txt

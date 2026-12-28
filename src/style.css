@@ -3,9 +3,9 @@ main{--edge:5vw;position:fixed;inset:0;overflow:hidden;color:var(--white);font-f
 .home,.wash,.waves,main>section{position:absolute;inset:0;width:100%;height:100%}
 .wash{overflow:hidden;transition:opacity var(--hover) ease-out} .spot{transition-property:transform;transform:translate3d(75vw,50vh,0);position:absolute;inset:-100%}
 button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0;touch-action:manipulation}
-header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;z-index:3}
+header,.home footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;z-index:3}
 header{top:6vh}
-footer{bottom:5.5vh}
+.home footer{bottom:5.5vh}
 .logo{display:flex;align-items:center;font-size:29px;font-weight:850;letter-spacing:-1.9px}
 .logo svg{margin-right:7px;height:auto;aspect-ratio:100/126}
 main:has(.page :is(.lab,.exhibition)) .logo{color:var(--white)}
@@ -13,7 +13,7 @@ main:has(.page .records) .logo{color:var(--ink)}
 sup{font-size:11px;align-self:flex-start;margin:4px 0 0 3px}
 small,span{font:12px 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:currentColor}
 small{display:flex;align-items:center}
-main[data-neutral="true"] :is(header small,footer small){color:var(--muted)}
+main[data-neutral="true"] :is(header small,.home footer small){color:var(--muted)}
 b{width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:11px;box-shadow:0 0 10px currentColor}
 em{font:19px Arial;margin-left:14px}
 .pause{width:42px;height:42px;border:1px solid color-mix(in srgb,currentColor 33%,transparent);border-radius:50%;display:grid;place-items:center;font-size:12px}
@@ -55,10 +55,10 @@ small,span{font-size:10px}
 .logo{font-size:21px}
 .logo svg{width:26px}
 sup{font-size:8px}
-header{top:4vh}footer{bottom:4vh}
+header{top:4vh}.home footer{bottom:4vh}
 main>section{font-size:12vw}
 }
-@media(max-height:500px){header{top:3vh}footer{bottom:2vh}.pause{height:32px;width:32px}}
+@media(max-height:500px){header{top:3vh}.home footer{bottom:2vh}.pause{height:32px;width:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
