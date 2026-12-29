@@ -2,6 +2,8 @@
 https://jjieunppark.github.io/LAMPT/
 
 **Art beyond technology, and technology to express it.**
+<img width="2560" height="1440" alt="image" src="https://github.com/user-attachments/assets/d0dd560c-61c8-4a8c-8da3-125c2b66d009" />
+
 
 LAMPT is a foundation for creation.
 
